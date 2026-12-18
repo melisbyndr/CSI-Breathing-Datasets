@@ -28,7 +28,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-In the final replay windows the estimate settles near the simulated target of 12 breaths/min. Shorter windows at startup can report a different rate or an uncertain classification. The synthetic clip demonstrates the code path and is separate from the recorded evaluation. See the [sample format and provenance](data/README.md) for details.
+In the final replay windows the estimate settles near the simulated target of 12 breaths/min. The classifier labels the later windows irregular even though the simulated rate is constant. The two outputs measure different things, and the classifier was trained on recorded CSI. This replay demonstrates the signal-processing path and illustrates how the classifier can behave on synthetic inputs. See the [sample format and provenance](data/README.md) for details.
 
 ## My contribution
 
