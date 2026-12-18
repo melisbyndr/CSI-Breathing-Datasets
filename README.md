@@ -2,6 +2,8 @@
 
 An experimental respiration-sensing system built with two ESP32-S3 boards. It estimates breathing rate from Wi-Fi channel state information (CSI) and uses two logistic classifiers to detect respiration and distinguish regular from irregular patterns. The project began as a senior course project at Istanbul Technical University.
 
+[Read the three-page research brief](docs/csi-research-brief.pdf)
+
 ## Run the replay demo
 
 The included sample simulates a 12 breaths/min signal over 44 seconds. It contains 1,760 packets at 40 Hz and 64 subcarriers per packet. The recorded experiments used 192 subcarriers. Replay uses a compact gzip-compressed sample and the original fitted model exported as numerical parameters. No ESP32, network connection, or raw participant recording is required once the dependencies are installed.
@@ -28,7 +30,14 @@ python3.12 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-In the final replay windows the estimate settles near the simulated target of 12 breaths/min. The classifier labels the later windows irregular even though the simulated rate is constant. The two outputs measure different things, and the classifier was trained on recorded CSI. This replay demonstrates the signal-processing path and illustrates how the classifier can behave on synthetic inputs. See the [sample format and provenance](data/README.md) for details.
+### Reading the output
+
+![Verified replay output showing the final three windows at 12.0 BPM and classified as irregular](figures/replay-output.png)
+
+- **BPM** estimates the dominant frequency in the breathing band. The final three windows reach the simulated target of 12.0 BPM.
+- **Irregular** is a separate classifier output. The classifier assigns this label to the later windows although the synthetic signal's rate is constant. The replay exercises the classifier on a different kind of input from its training recordings.
+
+See the [sample format and provenance](data/README.md) for details.
 
 ## My contribution
 
