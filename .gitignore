@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Raw recordings and generated feature tables stay outside version control.
+data/raw/
+data/cache/
+data/processed/
+*.joblib
